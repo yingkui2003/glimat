@@ -3,7 +3,7 @@ GLIMAT (Glacier Lineation and Ice Margin Analysis Toolkit) is a comprehensive QG
 
 A test dateset for this plugin can be downloaded from https://zenodo.org/records/22836601.
 
-A published paper related to this QGIS plugin can be found at: https://doi.org/10.1016/j.cageo.2026.106331.
+A published paper related to this QGIS plugin can be downloaded from https://doi.org/10.1016/j.cageo.2026.106331.
 
 # Installation Instructions
 ## In Windows:
