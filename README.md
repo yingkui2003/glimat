@@ -200,6 +200,8 @@ To verify that all libraries are installed correctly, open QGIS and:
 - Find GLIMAT in the list
 - If it appears, the installation is successful
 
+# Cite this work
+Li, Y., Fu, P., 2027. Glacier Lineation and Ice Margin Analysis Toolkit (GLIMAT): A QGIS plugin for glacier and ice sheet model validation using geomorphological data. Computers & Geosciences 219, 106331. https://doi.org/10.1016/j.cageo.2026.106331.
 
 # Contact info
 Yingkui Li
