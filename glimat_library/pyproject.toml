@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "glimat"
+dynamic = ["version"]
+description = "Validation of glacier and ice sheet models with glacial landforms and other field data"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "GPL-3.0-or-later" }
+authors = [{ name = "Yingkui Li" }]
+keywords = ["glacier", "ice sheet", "model validation", "lineation", "moraine", "NetCDF"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: GIS",
+]
+dependencies = [
+    "numpy",
+    "scipy",
+    "pandas",
+    "xarray",
+    "netCDF4",
+    "matplotlib",
+    "shapely>=2.0",
+    "geopandas>=0.14",
+    "pyogrio>=0.7",
+    "pyproj",
+    "rasterio",
+]
+
+[project.optional-dependencies]
+notebook = ["jupyterlab", "ipykernel"]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/yingkui2003/glimat"
+Paper = "https://doi.org/10.1016/j.cageo.2026.106331"
+
+[tool.setuptools]
+packages = ["glimat"]
+
+[tool.setuptools.dynamic]
+version = { attr = "glimat.__version__" }
