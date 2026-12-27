@@ -19,6 +19,7 @@ import numpy as np
 from .glimat_utils import detect_xy_coords, grid_edges
 from .io import match_crs, open_model, read_vector, select_times
 from .live import LiveView
+from .view import Recording
 
 
 class GlimatError(RuntimeError):
@@ -43,6 +44,9 @@ class Result:
     figures       dict of the summary figures (matplotlib)
     folder        pathlib.Path of the output folder
     analyzer      the analyzer object, with everything else
+
+    plot, animate and save_animation show the results of the time steps like the
+    dashboard in QGIS.
     """
 
     def __init__(self, tool, analyzer, folder, table, best_time, best_value, measure, keep=None):
@@ -93,6 +97,69 @@ class Result:
             raise GlimatError(f"There are no results for time step {time_step}.")
         return a.last_figure
 
+    def _group(self, group):
+        """Number of a group from its name in the id field"""
+        if group is None:
+            return None
+        from .live import group_name
+        names = self.analyzer.recording.setup['groups'] or []
+        if group_name(group) not in names:
+            raise ValueError(f"There is no group {group!r}. Groups: {', '.join(names) or 'none (use id_field)'}")
+        return names.index(group_name(group))
+
+    def _film(self, group, show_best, zoom, **options):
+        from .animation import StepsFilm
+        recording = self.analyzer.recording
+        if recording.setup is None or not recording.order:
+            raise GlimatError("There are no results of single time steps.")
+        return StepsFilm(recording, self._group(group), show_best, zoom, **options)
+
+    def plot(self, time_step=None, group=None, show_best=True, zoom=False, size=(9.6, 5.4), dpi=100):
+        """
+        Figure of one time step like the dashboard in QGIS: the modeled ice with
+        the mapped features, and the metrics over time.
+
+        time_step   the best match (or the last one) if it is None
+        group       value of the id field, if the features are grouped
+        show_best   mark the best match
+        zoom        show only the area of the mapped features
+        size, dpi   size of the figure (inches) and its resolution
+        """
+        film = self._film(group, show_best, zoom, size=size, dpi=dpi)
+        if time_step is None:
+            time_step = film.times[-1] if film.best_time is None else film.best_time
+        if time_step not in film.steps:
+            raise GlimatError(f"There are no results for time step {time_step}.")
+        return film.draw(time_step, complete=True)
+
+    def animate(self, group=None, show_best=True, zoom=False, fps=5, every=None, dpi=100):
+        """
+        Player for a Jupyter notebook with the results of all time steps.
+
+        group, show_best, zoom   see plot
+        fps                      time steps per second
+        every                    use every n-th time step (None: at most 120 pictures)
+        dpi                      100 gives 960 x 540 pixels
+        """
+        from .animation import Player, chosen_steps, every_for
+        film = self._film(group, show_best, zoom, dpi=dpi)
+        times = chosen_steps(film.times, every or every_for(len(film.times)))
+        return Player(film.picture, times, [f"Time step {t}" for t in times], fps)
+
+    def save_animation(self, path, group=None, show_best=True, zoom=False, fps=10, every=1, dpi=400 / 3,
+                       end_with_best=True, progress=None):
+        """
+        Save the results of all time steps as a GIF file, or as an MP4 file if the
+        program ffmpeg is on this computer (pip install imageio-ffmpeg).
+
+        group, show_best, zoom   see plot
+        fps, every               time steps per second; use every n-th time step
+        dpi                      100 gives 960 x 540 pixels, 200 gives 1920 x 1080
+        progress                 function(done, total) that returns False to cancel
+        """
+        from .animation import save_film
+        return save_film(self._film(group, show_best, zoom, dpi=dpi), path, fps, every, end_with_best, progress)
+
     def __repr__(self):
         best = "" if self.best_time is None else f"best match at time step {self.best_time}, "
         folder = "in a temporary folder" if self._keep else f"in {self.folder}"
@@ -129,7 +196,9 @@ class _Run:
         self._thread = threading.get_ident()
         self._waiting = deque()
         self.should_stop = should_stop or (lambda: False)
-        self.live = on_step and LiveView(lambda data: self._send(on_step, data), self.log)
+        self.recording = Recording()
+        self._on_step = on_step
+        self.live = LiveView(lambda data: self._send(self._step, data), self.log)
 
     def _send(self, function, *arguments):
         self._waiting.append((function, arguments))
@@ -141,6 +210,11 @@ class _Run:
         while self._waiting:
             function, arguments = self._waiting.popleft()
             function(*arguments)
+
+    def _step(self, data):
+        self.recording.add(data)
+        if self._on_step:
+            self._on_step(data)
 
     def log(self, message):
         self._send(self._log, message)
@@ -156,6 +230,7 @@ class _Run:
         analyzer.figures = {}
         analyzer.last_figure = None
         analyzer.live = self.live
+        analyzer.recording = self.recording
         self.progress(30, "Running the analysis...")
         return analyzer
 
@@ -545,7 +620,7 @@ def rasters_to_netcdf(thickness_folder, output_nc, surface_folder=None, uvel_fol
 # Map
 # --------------------------------------------------------------------------- #
 def plot_map(model, time_step=-1, variable='thk', field=None, u_var=None, v_var=None, ax=None, cmap='Blues',
-             min_value=None, field_color='red', arrows=25, title=None, model_crs=None):
+             min_value=None, field_color='red', arrows=25, title=None, model_crs=None, limits=None, colorbar=True):
     """
     Map of a model variable at a time step, with field data on it.
 
@@ -554,6 +629,7 @@ def plot_map(model, time_step=-1, variable='thk', field=None, u_var=None, v_var=
     min_value     lower values are transparent (such as 1 for the ice thickness)
     arrows        number of arrows along the longer side of the map
     ax            matplotlib axes; a new figure is made without it
+    limits        lowest and highest value of the colors
 
     Returns the matplotlib axes.
     """
@@ -570,10 +646,12 @@ def plot_map(model, time_step=-1, variable='thk', field=None, u_var=None, v_var=
     if info['kind'] != 'rectilinear':
         raise ValueError("The map needs a model grid with x and y coordinates.")
     x, y = info['x'], info['y']
-    mesh = ax.pcolormesh(x, y, values, cmap=cmap, shading='nearest')
+    low, high = limits or (None, None)
+    mesh = ax.pcolormesh(x, y, values, cmap=cmap, shading='nearest', vmin=low, vmax=high)
     attrs = ds[variable].attrs
     label = attrs.get('long_name', variable) + (f" ({attrs['units']})" if attrs.get('units') else "")
-    ax.figure.colorbar(mesh, ax=ax, label=label, shrink=0.8)
+    if colorbar:
+        ax.figure.colorbar(mesh, ax=ax, label=label, shrink=0.8)
     if u_var and v_var:
         n = max(1, max(len(x), len(y)) // arrows)
         u, v = (now[name].values.astype(float)[::n, ::n] for name in (u_var, v_var))

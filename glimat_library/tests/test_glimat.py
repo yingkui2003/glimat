@@ -339,3 +339,44 @@ def test_drawing_lock(data, tmp_path):
         Figure.savefig = savefig
         analysis.join()
     assert not wrong and len(turns) > 5
+
+
+@pytest.fixture(scope="session")
+def results(data):
+    model = data["model"]
+    return [glimat.run_apca(model, data["margins"]), glimat.run_afda(model, data["lineations"]),
+            glimat.run_apoa(model, data["outlines"], id_field="lobe"),
+            glimat.run_stpc(model, data["points"], "elevation"), glimat.run_lala(model, data["lineations"]),
+            glimat.run_atat(model, data["dates"], first_age=2000, last_age=1000)]
+
+
+def test_dashboard_figures(results):
+    """The dashboard of each tool has the best match of the result"""
+    for result in results:
+        film = result._film(None, True, False)
+        assert film.best_time == result.best_time or result.tool == "APOA" and film.best_time is not None
+        assert result.plot().axes and result.plot(3).axes
+
+
+def test_player_and_animations(results, tmp_path):
+    from PIL import Image
+    apoa = results[2]
+    player = apoa.animate(group="west", zoom=True)
+    assert len(player) == 11 and player._repr_html_().count("iVBOR") >= 11
+    assert "Play" in open(player.save(tmp_path / "a.html"), encoding="utf-8").read()
+    with Image.open(apoa.save_animation(tmp_path / "a.gif", every=5, dpi=50)) as image:
+        assert image.n_frames >= 4 and image.size == (480, 270)
+    with pytest.raises(ValueError, match="no group"):
+        apoa.plot(group="north")
+    with pytest.raises(ValueError, match="gif or .mp4"):
+        apoa.save_animation(tmp_path / "a.avi")
+
+
+def test_model_plots(results, data, tmp_path):
+    figure = glimat.plot_maps(data["model"], [0, 5, -1], field=data["outlines"])
+    assert [ax.get_title() for ax in figure.axes[:3]] == ["Time step 0", "Time step 5", "Time step 10"]
+    assert max(glimat.plot_ice_history(data["model"], x="time").axes[0].lines[0].get_xdata()) == 1000
+    assert "time step 5" in glimat.plot_scores(*results[:4]).axes[0].get_title("left")
+    with pytest.raises(ValueError):
+        glimat.plot_scores(results[4])
+    assert (tmp_path / "m.gif").samefile(glimat.animate_map(data["model"], path=tmp_path / "m.gif", every=5, dpi=40))

@@ -12,6 +12,10 @@ The tools and plots of the QGIS plugin GLIMAT as a Python package. It does not n
 | `run_atat` | Automated Timing Accordance Tool ([Ely et al., 2019](https://doi.org/10.5194/gmd-12-933-2019)) | ages of dated sites |
 | `rasters_to_netcdf` | Raster converter | |
 | `plot_map` | Map of the model with field data | |
+| `plot_maps` | Maps of several time steps | |
+| `plot_ice_history` | Ice area and volume over time | |
+| `plot_scores` | Main metric of several tools over time | |
+| `animate_map` | Map through time, as a player, GIF or MP4 | |
 
 ## Installation
 
@@ -40,6 +44,25 @@ result.plot_time_step(5)    # figure of one time step
 
 glimat.plot_map(data["model"], 5, field=data["margins"], u_var="uvelbase", v_var="vvelbase", min_value=1)
 ```
+
+## Plots and animations
+
+Every result can show its time steps like the dashboard in QGIS: the modeled ice with the mapped features, and the metrics over time.
+
+```python
+result.plot()                          # figure of the dashboard, for the best match
+result.animate()                       # all time steps, with Play and a slider in a notebook
+result.save_animation("apca.gif")      # or .mp4 (pip install imageio-ffmpeg)
+result.plot(3, group="west", zoom=True) # one time step and one group (id_field), only the mapped area
+
+glimat.plot_maps(data["model"], 6, field=data["outlines"])                  # six time steps with the same colors
+glimat.plot_ice_history(data["model"])                                      # ice area and volume
+glimat.plot_scores(apca, afda, apoa, stpc)                                  # do the field data agree on the time?
+glimat.animate_map(data["model"], field=data["margins"])                    # player in a notebook
+glimat.animate_map(data["model"], field=data["margins"], path="ice.gif")    # file
+```
+
+`result.animate().save("apca.html")` writes the player as a page for any web browser.
 
 `examples/glimat_example.ipynb` shows all tools. `help(glimat.run_apca)` lists the arguments.
 

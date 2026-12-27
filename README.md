@@ -14,7 +14,7 @@ Version 1.1.0 has all changes since version 1.0.0, the version of the [published
 - New tool [ATAT](#timing-of-dated-sites-atat) (Automated Timing Accordance Tool, after Ely et al., 2019): compares when the modeled ice left or reached dated sites with the ages of the sites.
 - New [Dashboard](#dashboard) tab: see how the model matches the mapped features while an analysis runs, with the ice extent of each time step and the metrics over time. *Play* shows the simulation again, and *Save animation* saves it as a GIF or MP4 file for presentations.
 - All tools are in the Processing Toolbox (group GLIMAT), for models and batch processing. After you choose a NetCDF file, they list its variables and fill in the time steps and the cell size.
-- The Python package [glimat](glimat_library) has the same tools and plots for scripts and Jupyter notebooks, without QGIS ([instructions](#use-the-python-library-without-qgis)).
+- The Python package [glimat](glimat_library) has the same tools and plots for scripts and Jupyter notebooks, without QGIS ([instructions](#use-the-python-library-without-qgis)). It also has the figures of the dashboard, plays them in a notebook and saves them as animations.
 - Field data can be Shapefile, GeoPackage, GeoJSON, KML, GML, GPX, FlatGeobuf or SQLite files. Field data in another coordinate system are reprojected to that of the model.
 - The raster to NetCDF converter also reads IMG, VRT, BIL, FLT, SAGA, IDRISI, DEM, GRD, JPEG 2000 and Esri grids.
 - New Folder button to create the output folder in the tool, a new icon of GLIMAT, and an icon for each tool.
@@ -356,6 +356,7 @@ glimat.rasters_to_netcdf("D:/data/thickness", "D:/data/model.nc", surface_folder
 - **Time steps:** they start from 0. Use `start`, `end` and `step` to analyze some of them.
 - **Python scripts:** save a figure with `result.figures["name"].savefig("figure.pdf")`. `list(result.figures)` gives the names.
 - **Results during the analysis:** `on_step` is a function that gets the ice cells and metrics of each time step (a dict), for your own live plots.
+- **Dashboard in Python:** `result.plot()` draws the dashboard for the best match or any time step, `result.animate()` plays all time steps in a notebook, and `result.save_animation("apca.gif")` saves them. `glimat.plot_maps`, `glimat.plot_ice_history`, `glimat.plot_scores` and `glimat.animate_map` show the model and compare the tools.
 - **Help:** `help(glimat.run_apca)` lists all options. See also the [README of the library](glimat_library/README.md).
 
 # Cite this work
