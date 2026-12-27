@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:07,960
+This tutorial shows the other tools of GLIMAT, for flow directions, ice thickness, and the timing of the retreat.
+
+2
+00:00:07,960 --> 00:00:16,600
+The same synthetic ice cap also has mapped lineations, points with the elevation of the ice surface, and dated sites.
+
+3
+00:00:16,600 --> 00:00:27,839
+AFDA compares the flow direction of the model with mapped lineations. It needs the two velocity components, which GLIMAT finds in the NetCDF file.
+
+4
+00:00:27,839 --> 00:00:35,960
+The dashboard shows the angle between the modeled and the mapped direction. The best time step has the smallest mean angle.
+
+5
+00:00:35,960 --> 00:00:48,280
+LALA uses the same kind of data, but gives the likelihood of the lineations, summed over the whole simulation. It has one result, not one for each time step.
+
+6
+00:00:48,280 --> 00:01:00,799
+STPC compares the model with values at points, such as trimlines. Choose the variable of the model, here the ice surface, and the field with the observed values.
+
+7
+00:01:00,799 --> 00:01:10,959
+The colours of the points show where the modeled ice surface is too high or too low. The curve shows the RMSE, which is smallest at the best match.
+
+8
+00:01:10,959 --> 00:01:25,000
+ATAT compares the time when the model loses its ice with dated sites. The model must have ages. Our model starts 2000 years before present, and ends 1000 years before present.
+
+9
+00:01:25,000 --> 00:01:31,560
+Choose the dated sites. The fields with the ages and their errors are found by their names.
+
+10
+00:01:31,560 --> 00:01:42,599
+The dashboard follows the retreat in years before present, and marks the sites that agree with their dates.
+
+11
+00:01:42,599 --> 00:01:53,640
+If your model results are separate rasters, the tab Raster to NC joins them to one NetCDF file. All tools are also in the Processing Toolbox.
+
+12
+00:01:53,640 --> 00:02:00,120
+Please cite the original publication of each tool. The list is in the guide on GitHub.

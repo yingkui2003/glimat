@@ -1,0 +1,59 @@
+1
+00:00:00,000 --> 00:00:09,199
+This tutorial shows how to install GLIMAT in QGIS, and how to compare an ice model with mapped moraines and glacier outlines.
+
+2
+00:00:09,199 --> 00:00:24,160
+Install the missing Python packages in the OSGeo4W Shell. In QGIS, open Plugins, Manage and Install Plugins, Install from ZIP, and select GLIMAT_plugin.zip.
+
+3
+00:00:24,160 --> 00:00:33,240
+The example data are synthetic: a small ice cap that grows and shrinks in 11 time steps, with mapped margins and outlines.
+
+4
+00:00:33,240 --> 00:00:38,920
+GLIMAT is in the menu Plugins. Each analysis has its own tab.
+
+5
+00:00:38,920 --> 00:00:52,600
+We begin with APCA, the proximity of the modeled margin to mapped moraines or ice margins. Browse for the NetCDF file of the model. GLIMAT reads its variables and its time steps.
+
+6
+00:00:52,600 --> 00:00:58,640
+Next, choose the mapped ice margins, and type or create an output folder.
+
+7
+00:00:58,640 --> 00:01:06,680
+The options below limit the time steps and the smallest ice thickness. We keep the defaults and run the analysis.
+
+8
+00:01:06,680 --> 00:01:15,959
+The dashboard opens by itself. It shows the modeled ice of each time step with the mapped margins, and the curve of the mean distance.
+
+9
+00:01:15,959 --> 00:01:20,280
+The best match is the time step with the smallest distance.
+
+10
+00:01:20,280 --> 00:01:26,560
+Play shows the simulation again. Zoom to features enlarges the mapped area.
+
+11
+00:01:26,560 --> 00:01:31,879
+Save animation writes the map and the curves as a GIF or MP4 file.
+
+12
+00:01:31,879 --> 00:01:38,400
+The second tool, APOA, compares the area of the ice with mapped outlines.
+
+13
+00:01:38,400 --> 00:01:47,159
+The score is the F1-score. One means that the modeled and the mapped extent are the same.
+
+14
+00:01:47,159 --> 00:01:58,159
+Here the score is highest in time step 5, the same as with the margins. With Group by Field, separate glaciers can also get their own best time step.
+
+15
+00:01:58,159 --> 00:02:08,560
+All tables, figures and shapefiles are in the output folder. The next tutorial shows flow directions, thickness points and dated sites.

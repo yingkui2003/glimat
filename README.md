@@ -5,7 +5,17 @@ A test dataset for this plugin can be downloaded from https://zenodo.org/records
 
 A published paper related to this QGIS plugin can be downloaded from https://doi.org/10.1016/j.cageo.2026.106331.
 
-**Contents:** [What is new](#what-is-new-in-version-110) | [Install the QGIS plugin](#installation-instructions) | [Use the QGIS plugin](#use-the-plugin-in-qgis) | [Use the Python library without QGIS](#use-the-python-library-without-qgis) | [Cite this work](#cite-this-work) | [Original publications](#original-publications-of-the-tools)
+**Contents:** [Video tutorials](#video-tutorials) | [What is new](#what-is-new-in-version-110) | [Install the QGIS plugin](#installation-instructions) | [Use the QGIS plugin](#use-the-plugin-in-qgis) | [Use the Python library without QGIS](#use-the-python-library-without-qgis) | [Cite this work](#cite-this-work) | [Original publications](#original-publications-of-the-tools)
+
+# Video tutorials
+Click a picture to open the video. The videos have a computer voice and captions, and are in the folder [`videos`](videos) with their subtitle files.
+
+| | | |
+|---|---|---|
+| [![Video: Ice margins and extent](videos/previews/GLIMAT_QGIS_1_Ice_margins_and_extent.jpg)](videos/GLIMAT_QGIS_1_Ice_margins_and_extent.mp4) | [![Video: Flow, thickness and dates](videos/previews/GLIMAT_QGIS_2_Flow_thickness_and_dates.jpg)](videos/GLIMAT_QGIS_2_Flow_thickness_and_dates.mp4) | [![Video: Jupyter Notebook](videos/previews/GLIMAT_Jupyter_Notebook.jpg)](videos/GLIMAT_Jupyter_Notebook.mp4) |
+| **QGIS 1: [Ice margins and extent](videos/GLIMAT_QGIS_1_Ice_margins_and_extent.mp4)** (2:09)<br>Install the plugin, APCA, APOA and the dashboard | **QGIS 2: [Flow, thickness and dates](videos/GLIMAT_QGIS_2_Flow_thickness_and_dates.mp4)** (2:00)<br>AFDA, LALA, STPC and ATAT | **Python: [Jupyter Notebook](videos/GLIMAT_Jupyter_Notebook.mp4)** (2:18)<br>Tools, plots and animations of the library, in the [example notebook](glimat_library/examples/glimat_example.ipynb) |
+
+If a video does not play in the browser, click *Download raw file* on its page.
 
 # What is new in version 1.1.0
 Version 1.1.0 has all changes since version 1.0.0, the version of the [published paper](https://doi.org/10.1016/j.cageo.2026.106331).
