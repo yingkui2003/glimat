@@ -13,7 +13,7 @@ Click a picture to watch the video on the [video page](https://yingkui2003.githu
 | | | |
 |---|---|---|
 | [![Video: Ice margins and extent](videos/previews/GLIMAT_QGIS_1_Ice_margins_and_extent.jpg)](https://yingkui2003.github.io/glimat/#margins) | [![Video: Flow, thickness and dates](videos/previews/GLIMAT_QGIS_2_Flow_thickness_and_dates.jpg)](https://yingkui2003.github.io/glimat/#flow) | [![Video: Jupyter Notebook](videos/previews/GLIMAT_Jupyter_Notebook.jpg)](https://yingkui2003.github.io/glimat/#notebook) |
-| **QGIS 1: [Ice margins and extent](https://yingkui2003.github.io/glimat/#margins)** (2:09)<br>Install the plugin, APCA, APOA and the dashboard | **QGIS 2: [Flow, thickness and dates](https://yingkui2003.github.io/glimat/#flow)** (2:00)<br>AFDA, LALA, STPC and ATAT | **Python: [Jupyter Notebook](https://yingkui2003.github.io/glimat/#notebook)** (2:18)<br>Tools, plots and animations of the library, in the [example notebook](glimat_library/examples/glimat_example.ipynb) |
+| **QGIS 1: [Ice margins and extent](https://yingkui2003.github.io/glimat/#margins)** (1:59)<br>Install the plugin, APCA, APOA and the dashboard | **QGIS 2: [Flow, thickness and dates](https://yingkui2003.github.io/glimat/#flow)** (1:53)<br>AFDA, LALA, STPC and ATAT | **Python: [Jupyter Notebook](https://yingkui2003.github.io/glimat/#notebook)** (2:06)<br>Tools, plots and animations of the library, in the [example notebook](glimat_library/examples/glimat_example.ipynb) |
 
 # What is new in version 1.1.0
 Version 1.1.0 has all changes since version 1.0.0, the version of the [published paper](https://doi.org/10.1016/j.cageo.2026.106331).
