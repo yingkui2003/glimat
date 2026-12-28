@@ -20,7 +20,7 @@ The tools and plots of the QGIS plugin GLIMAT as a Python package. It does not n
 ## Installation
 
 ```bash
-pip install "glimat @ git+https://github.com/yingkui2003/glimat#subdirectory=glimat_library"
+pip install "glimat @ git+https://github.com/openglaciertools/glimat#subdirectory=glimat_library"
 ```
 
 or, from a copy of this folder:

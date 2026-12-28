@@ -8,12 +8,12 @@ A published paper related to this QGIS plugin can be downloaded from https://doi
 **Contents:** [Video tutorials](#video-tutorials) | [What is new](#what-is-new-in-version-110) | [Install the QGIS plugin](#installation-instructions) | [Use the QGIS plugin](#use-the-plugin-in-qgis) | [Use the Python library without QGIS](#use-the-python-library-without-qgis) | [Cite this work](#cite-this-work) | [Original publications](#original-publications-of-the-tools)
 
 # Video tutorials
-Click a picture to watch the video on the [video page](https://yingkui2003.github.io/glimat/). The videos have a computer voice and captions. You can also download them there; the MP4 and subtitle files are in the folder [`videos`](videos).
+Click a picture to watch the video on the [video page](https://openglaciertools.github.io/glimat/). The videos have a computer voice and captions. You can also download them there; the MP4 and subtitle files are in the folder [`videos`](videos).
 
 | | | |
 |---|---|---|
-| [![Video: Ice margins and extent](videos/previews/GLIMAT_QGIS_1_Ice_margins_and_extent.jpg)](https://yingkui2003.github.io/glimat/#margins) | [![Video: Flow, thickness and dates](videos/previews/GLIMAT_QGIS_2_Flow_thickness_and_dates.jpg)](https://yingkui2003.github.io/glimat/#flow) | [![Video: Jupyter Notebook](videos/previews/GLIMAT_Jupyter_Notebook.jpg)](https://yingkui2003.github.io/glimat/#notebook) |
-| **QGIS 1: [Ice margins and extent](https://yingkui2003.github.io/glimat/#margins)** (1:59)<br>Install the plugin, APCA, APOA and the dashboard | **QGIS 2: [Flow, thickness and dates](https://yingkui2003.github.io/glimat/#flow)** (1:53)<br>AFDA, LALA, STPC and ATAT | **Python: [Jupyter Notebook](https://yingkui2003.github.io/glimat/#notebook)** (2:06)<br>Tools, plots and animations of the library, in the [example notebook](glimat_library/examples/glimat_example.ipynb) |
+| [![Video: Ice margins and extent](videos/previews/GLIMAT_QGIS_1_Ice_margins_and_extent.jpg)](https://openglaciertools.github.io/glimat/#margins) | [![Video: Flow, thickness and dates](videos/previews/GLIMAT_QGIS_2_Flow_thickness_and_dates.jpg)](https://openglaciertools.github.io/glimat/#flow) | [![Video: Jupyter Notebook](videos/previews/GLIMAT_Jupyter_Notebook.jpg)](https://openglaciertools.github.io/glimat/#notebook) |
+| **QGIS 1: [Ice margins and extent](https://openglaciertools.github.io/glimat/#margins)** (1:59)<br>Install the plugin, APCA, APOA and the dashboard | **QGIS 2: [Flow, thickness and dates](https://openglaciertools.github.io/glimat/#flow)** (1:53)<br>AFDA, LALA, STPC and ATAT | **Python: [Jupyter Notebook](https://openglaciertools.github.io/glimat/#notebook)** (2:06)<br>Tools, plots and animations of the library, in the [example notebook](glimat_library/examples/glimat_example.ipynb) |
 
 # What is new in version 1.1.0
 Version 1.1.0 has all changes since version 1.0.0, the version of the [published paper](https://doi.org/10.1016/j.cageo.2026.106331).
@@ -287,7 +287,7 @@ Install [Miniconda](https://www.anaconda.com/docs/getting-started/miniconda/inst
 ```bash
 conda create --name glimat_env --override-channels -c conda-forge python=3.12 git
 conda activate glimat_env
-python -m pip install "glimat @ git+https://github.com/yingkui2003/glimat#subdirectory=glimat_library" jupyterlab
+python -m pip install "glimat @ git+https://github.com/openglaciertools/glimat#subdirectory=glimat_library" jupyterlab
 ```
 
 This also installs all required libraries. Please do not install it into the Python of QGIS.
@@ -301,7 +301,7 @@ python -m pip install ./glimat_library jupyterlab
 To update the library later:
 
 ```bash
-python -m pip install --force-reinstall --no-deps "glimat @ git+https://github.com/yingkui2003/glimat#subdirectory=glimat_library"
+python -m pip install --force-reinstall --no-deps "glimat @ git+https://github.com/openglaciertools/glimat#subdirectory=glimat_library"
 ```
 
 ### 2. Try it with the example data

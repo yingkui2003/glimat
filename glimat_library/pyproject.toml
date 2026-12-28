@@ -34,7 +34,7 @@ notebook = ["jupyterlab", "ipykernel"]
 test = ["pytest"]
 
 [project.urls]
-Homepage = "https://github.com/yingkui2003/glimat"
+Homepage = "https://github.com/openglaciertools/glimat"
 Paper = "https://doi.org/10.1016/j.cageo.2026.106331"
 
 [tool.setuptools]
